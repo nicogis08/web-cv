@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nicholas Gismondi - CV Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }  
+        html {
+            scroll-behavior: smooth;
+        }
+
+        #scrollToTopBtn {
+            position: fixed;
+            bottom: 20px;
+            right: 30px;
+            display: none;
+            cursor: pointer;
+            z-index: 99;
+            transform: scale(1);
+        }
+        
+        #scrollToTopBtn:hover {
+            transform: scale(1.1);
+        }
+        
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        .fade-in-delay-1 { animation-delay: 0.2s; }
+        .fade-in-delay-2 { animation-delay: 0.4s; }
+        .fade-in-delay-3 { animation-delay: 0.6s; }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .nav-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease-out;
+        }
+        
+        .nav-container:hover .nav-menu {
+            transform: translateX(0);
+        }
+        
+        .nav-item {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            left: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #3b82f6;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .nav-item.active::before {
+            opacity: 1;
+        }
+        
+        .nav-item.active {
+            color: #3b82f6;
+            font-weight: 600;
+        }
+        
+        .skill-bar {
+            width: 0%;
+            transition: width 1.5s ease-out;
+        }
+        
+        .skill-animate {
+            width: var(--skill-width);
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .section {
+            min-height: auto;
+            padding: 60px 0;
+        }
+        
+        #hero {
+            min-height: 100vh;
+        }
+        
+        .typing {
+            overflow: hidden;
+            border-right: 2px solid #3b82f6;
+            white-space: nowrap;
+            animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: #3b82f6; }
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+         .lang-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 60;
+        }
+        
+          .lang-selector {
+           position: relative;
+            overflow: hidden; /* default: keep rounded button clipped */
+        }
+
+        .lang-selector.open {
+            overflow: visible; /* when open let dropdown overflow */
+        }
+
+        /* Show/hide dropdown with transition */
+        .lang-selector .lang-options {
+            top: calc(100% + 8px); /* distanza dal bottone */
+            z-index: 70;
+            transform: translateY(-6px);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+        }
+
+        .lang-selector.open .lang-options {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        
+        .lang-option:hover {
+            background-color: #f3f4f6;
+        }
+        
+        .lang-option.active:hover {
+            background-color: #2563eb;
+        }
+        
+       .download-buttons {
+            position: fixed;
+            top: 20px;
+            right: 20px; /* Changed from left: 50% */
+            z-index: 60;
+            transform: none; /* Removed translateX */
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Language Toggle -->
+    <div class="lang-toggle">
+        <div class="lang-selector bg-white shadow-lg rounded-full overflow-hidden transition-all duration-300">
+            <div class="lang-current px-4 py-2 text-sm font-medium text-gray-700 cursor-pointer flex items-center space-x-2">
+                <span id="currentFlag">🇮🇹</span>
+                <span id="currentLang">IT</span>
+                <svg class="w-4 h-4 transition-transform duration-300" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                </svg>
+            </div>
+            <div class="lang-options absolute top-full left-0 w-full bg-white shadow-lg rounded-b-lg opacity-0 invisible transition-all duration-300">
+                <button class="lang-option w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center space-x-2" data-lang="it">
+                    <span>🇮🇹</span>
+                    <span>Italiano</span>
+                </button>
+                <button class="lang-option w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center space-x-2" data-lang="en">
+                    <span>🇬🇧</span>
+                    <span>English</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Container -->
+    <div class="nav-container fixed left-0 top-1/2 transform -translate-y-1/2 z-50">
+        <!-- Navigation Trigger -->
+        <div class="w-6 h-16 bg-blue-600 rounded-r-lg cursor-pointer flex items-center justify-center shadow-lg">
+            <div class="w-1 h-8 bg-white rounded"></div>
+        </div>
+        
+        <!-- Navigation Menu -->
+        <nav class="nav-menu absolute left-0 top-0 bg-white shadow-2xl rounded-r-2xl p-6 w-64">
+            <h3 class="text-lg font-semibold text-gray-800 mb-6">
+                <span class="lang-it">Navigazione CV</span>
+                <span class="lang-en hidden">CV Navigation</span>
+            </h3>
+            <ul class="space-y-4">
+                <li><a href="#hero" class="nav-item block py-2 px-4 text-gray-600 hover:text-blue-600 cursor-pointer">
+                    <span class="lang-it">Presentazione</span>
+                    <span class="lang-en hidden">Introduction</span>
+                </a></li>
+                <li><a href="#about" class="nav-item block py-2 px-4 text-gray-600 hover:text-blue-600 cursor-pointer">
+                    <span class="lang-it">Chi Sono</span>
+                    <span class="lang-en hidden">About Me</span>
+                </a></li>
+                <li><a href="#experience" class="nav-item block py-2 px-4 text-gray-600 hover:text-blue-600 cursor-pointer">
+                    <span class="lang-it">Esperienza</span>
+                    <span class="lang-en hidden">Experience</span>
+                </a></li>
+                <li><a href="#education" class="nav-item block py-2 px-4 text-gray-600 hover:text-blue-600 cursor-pointer">
+                    <span class="lang-it">Formazione</span>
+                    <span class="lang-en hidden">Education</span>
+                </a></li>
+                <li><a href="#skills" class="nav-item block py-2 px-4 text-gray-600 hover:text-blue-600 cursor-pointer">
+                    <span class="lang-it">Competenze</span>
+                    <span class="lang-en hidden">Skills</span>
+                </a></li>
+                <li><a href="#projects" class="nav-item block py-2 px-4 text-gray-600 hover:text-blue-600 cursor-pointer">
+                    <span class="lang-it">Progetti</span>
+                    <span class="lang-en hidden">Projects</span>
+                </a></li>
+                <li><a href="#certifications" class="nav-item block py-2 px-4 text-gray-600 hover:text-blue-600 cursor-pointer">
+                    <span class="lang-it">Certificazioni</span>
+                    <span class="lang-en hidden">Certifications</span>
+                </a></li>
+                <li><a href="#contact" class="nav-item block py-2 px-4 text-gray-600 hover:text-blue-600 cursor-pointer">
+                    <span class="lang-it">Contatti</span>
+                    <span class="lang-en hidden">Contact</span>
+                </a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="section bg-gradient-to-br from-blue-400 to-blue-500 flex items-center justify-center text-white relative overflow-hidden">
+        <div class="items-center">
+            <div class="fade-in">
+                <div class="w-80 h-80 bg-gradient-to-br from-blue-400 to-grey-500 rounded-full mx-auto mb-8 flex items-center justify-center text-white text-6xl font-bold shadow-2xl pulse-animation">
+                    <img src="src/profile.jpg" alt="Profile Picture" class="w-72 h-72 rounded-full object-cover" loading="lazy">
+            </div>
+        </div>
+        <div class="text-center z-10 max-w-4xl mx-auto px-6">
+            <h1 class="text-6xl font-bold mb-6 fade-in">Nicholas Gismondi</h1>
+            <div class="text-2xl mb-8 fade-in-delay-1">
+                <span class="typing lang-it">ICT Sysadmin & Appassionato di Tecnologia</span>
+                <span class="typing lang-en hidden">ICT Sysadmin & Technology Enthusiast</span>
+            </div>
+            <p class="text-xl mb-8 fade-in-delay-2 max-w-2xl mx-auto">
+                <span class="lang-it">Problem solver by nature, technology enthusiast by vocation</span>
+                <span class="lang-en hidden">Problem solver by nature, technology enthusiast by vocation</span>
+            </p>
+            <div class="flex flex-wrap justify-center gap-4 mb-12 fade-in-delay-3">
+                <span class="bg-white bg-opacity-20 px-4 py-2 rounded-full text-sm">
+                    <span class="lang-it">17 anni</span>
+                    <span class="lang-en hidden">17 years old</span>
+                </span>
+                <span class="bg-white bg-opacity-20 px-4 py-2 rounded-full text-sm">
+                    <span class="lang-it">Rovolon, Italia</span>
+                    <span class="lang-en hidden">Rovolon, Italy</span>
+                </span>
+                <span class="bg-white bg-opacity-20 px-4 py-2 rounded-full text-sm">
+                    <span class="lang-it">Studente ITI Severi</span>
+                    <span class="lang-en hidden">ITI Severi Student</span>
+                </span>
+            </div>
+            <div class="flex flex-col items-center space-y-4 fade-in-delay-3">
+                <!-- Main CTA button on top -->
+                <button class="bg-white text-blue-600 px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transition-all duration-300 transform hover:scale-105 shadow-lg w-64">
+                    <span class="lang-it">Scopri di più</span>
+                    <span class="lang-en hidden">Learn more</span>
+                </button>
+                
+                <!-- Download CV button -->
+                <button id="downloadCVHero" class="bg-white bg-opacity-20 text-white px-6 py-3 rounded-full text-sm font-medium hover:bg-opacity-30 transition-all shadow-lg flex items-center justify-center w-48">
+                    <span class="lang-it">📄 Scarica CV</span>
+                    <span class="lang-en hidden">📄 Download CV</span>
+                </button>
+                
+                <!-- Download Resume button -->
+                <button id="downloadResumeHero" class="bg-white bg-opacity-20 text-white px-6 py-3 rounded-full text-sm font-medium hover:bg-opacity-30 transition-all shadow-lg flex items-center justify-center w-48 lang-en hidden">
+                    📋 Download Resume
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4 fade-in">
+                    <span class="lang-it">Chi Sono</span>
+                    <span class="lang-en hidden">About Me</span>
+                </h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto fade-in-delay-1"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <div class="w-80 h-80 bg-gradient-to-br from-blue-400 to-grey-500 rounded-full mx-auto mb-8 flex items-center justify-center text-white text-6xl font-bold shadow-2xl pulse-animation">
+                        <img src="src/about-me.png" alt="About Me Image" class="w-72 h-72 rounded-full object-cover" loading="lazy">
+                    </div>
+                </div>
+                
+                <div class="fade-in-delay-1">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-6">
+                        <span class="lang-it">La mia storia</span>
+                        <span class="lang-en hidden">My story</span>
+                    </h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        <span class="lang-it">Sono uno studente altamente motivato con una grande passione per la tecnologia. Mi piace molto imparare cose nuove e capire come e perché sono nate. Sono molto determinato e quando inizio un compito voglio portarlo a termine nel miglior modo possibile.</span>
+                        <span class="lang-en hidden">I am a highly motivated student with a great passion for technology. I really like to learn new things and understand how and why they were born. I am very determined and when I start a task I want to complete it in the best way possible.</span>
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        <span class="lang-it">Il mio motto è "Problem solver by nature, technology enthusiast by vocation" perché credo di essere un grande risolutore di problemi e la mia passione principale è la tecnologia.</span>
+                        <span class="lang-en hidden">My motto is "Problem solver by nature, technology enthusiast by vocation" because I believe I am a great problem solver and my main passion is technology.</span>
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="text-center p-4 bg-gray-50 rounded-lg">
+                            <div class="text-3xl font-bold text-blue-600 mb-2">2+</div>
+                            <div class="text-gray-600">
+                                <span class="lang-it">Anni di Esperienza</span>
+                                <span class="lang-en hidden">Years of Experience</span>
+                            </div>
+                        </div>
+                        <div class="text-center p-4 bg-gray-50 rounded-lg">
+                            <div class="text-3xl font-bold text-blue-600 mb-2">5+</div>
+                            <div class="text-gray-600">
+                                <span class="lang-it">Progetti Attivi</span>
+                                <span class="lang-en hidden">Active Projects</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="section bg-gray-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4 fade-in">
+                    <span class="lang-it">Esperienza Lavorativa</span>
+                    <span class="lang-en hidden">Work Experience</span>
+                </h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto fade-in-delay-1"></div>
+            </div>
+            
+            <div class="relative">
+                <div class="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-blue-200"></div>
+                
+                <div class="space-y-12">
+                    <div class="flex items-center fade-in">
+                        <div class="w-1/2 pr-8 text-right">
+                            <div class="card-hover bg-white p-6 rounded-lg shadow-lg">
+                                <h3 class="text-xl font-semibold text-gray-800 mb-2">ICT Sysadmin</h3>
+                                <p class="text-blue-600 font-medium mb-2">La Tenda Del Padre Nostro APS</p>
+                                <p class="text-gray-500 text-sm mb-4">
+                                    <span class="lang-it">Aprile 2023 - Presente</span>
+                                    <span class="lang-en hidden">April 2023 - Present</span>
+                                </p>
+                                <ul class="text-gray-600 text-sm space-y-1">
+                                    <li class="lang-it">• Gestione ambienti Windows Server (Active Directory, Group Policies)</li>
+                                    <li class="lang-it">• Supporto tecnico per computer e stampanti</li>
+                                    <li class="lang-it">• Configurazione nuove infrastrutture IT</li>
+                                    <li class="lang-it">• Amministrazione Google Workspace</li>
+                                    <li class="lang-it">• Sviluppo e manutenzione sito web</li>
+                                    
+                                    <li class="lang-en hidden">• Managing Windows Server environments (Active Directory, Group Policies)</li>
+                                    <li class="lang-en hidden">• Technical support for computers and printers</li>
+                                    <li class="lang-en hidden">• Configuring new IT infrastructures</li>
+                                    <li class="lang-en hidden">• Google Workspace administration</li>
+                                    <li class="lang-en hidden">• Website development and maintenance</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="w-4 h-4 bg-blue-600 rounded-full absolute left-1/2 transform -translate-x-1/2 z-10"></div>
+                        <div class="w-1/2 pl-8"></div>
+                    </div>
+                    
+                    <div class="flex items-center fade-in-delay-1">
+                        <div class="w-1/2 pr-8"></div>
+                        <div class="w-4 h-4 bg-green-600 rounded-full absolute left-1/2 transform -translate-x-1/2 z-10"></div>
+                        <div class="w-1/2 pl-8">
+                            <div class="card-hover bg-white p-6 rounded-lg shadow-lg">
+                                <h3 class="text-xl font-semibold text-gray-800 mb-2">Social Media Manager</h3>
+                                <p class="text-green-600 font-medium mb-2">La Tenda Del Padre Nostro APS</p>
+                                <p class="text-gray-500 text-sm mb-4">
+                                    <span class="lang-it">Aprile 2023 - Presente</span>
+                                    <span class="lang-en hidden">April 2023 - Present</span>
+                                </p>
+                                <ul class="text-gray-600 text-sm space-y-1">
+                                    <li class="lang-it">• Gestione account social con Meta Business Suite</li>
+                                    <li class="lang-it">• Produzione video promozionali e informativi</li>
+                                    <li class="lang-it">• Creazione contenuti per eventi e iniziative</li>
+                                    
+                                    <li class="lang-en hidden">• Managing social media accounts with Meta Business Suite</li>
+                                    <li class="lang-en hidden">• Producing promotional and informational videos</li>
+                                    <li class="lang-en hidden">• Creating content for events and initiatives</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="section bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4 fade-in">
+                    <span class="lang-it">Formazione</span>
+                    <span class="lang-en hidden">Education</span>
+                </h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto fade-in-delay-1"></div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="card-hover bg-gray-50 p-8 rounded-lg shadow-lg fade-in">
+                    <div class="flex items-start space-x-6">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+                            <svg class="w-8 h-8 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z"/>
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-semibold text-gray-800 mb-2">
+                                <span class="lang-it">Diploma di Scuola Superiore</span>
+                                <span class="lang-en hidden">High School Diploma</span>
+                            </h3>
+                            <p class="text-blue-600 font-medium mb-2">
+                                <span class="lang-it">ITI Severi - Istituto Tecnico Industriale "Francesco Severi"</span>
+                                <span class="lang-en hidden">ITI Severi - Technical Industrial Institute "Francesco Severi"</span>
+                            </p>
+                            <p class="text-gray-500 text-sm mb-4">
+                                <span class="lang-it">Settembre 2022 - In corso | Padova, Italia</span>
+                                <span class="lang-en hidden">September 2022 - Ongoing | Padova, Italy</span>
+                            </p>
+                            <p class="text-gray-600 mb-4">
+                                <span class="lang-it">Specializzazione in Tecnologie dell'Informazione e della Comunicazione (ICT)</span>
+                                <span class="lang-en hidden">Specialization in Information and Communication Technology (ICT)</span>
+                            </p>
+                            
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <h4 class="font-semibold text-gray-700 mb-2">
+                                        <span class="lang-it">Materie Tecniche:</span>
+                                        <span class="lang-en hidden">Technical Subjects:</span>
+                                    </h4>
+                                    <ul class="text-gray-600 text-sm space-y-1">
+                                        <li>• Information and Communication Technology (ICT)</li>
+                                        <li>• Networking</li>
+                                        <li class="lang-it">• Sistemi e Architetture Informatiche</li>
+                                        <li class="lang-en hidden">• Computer Systems and Architectures</li>
+                                        <li class="lang-it">• Telecomunicazioni</li>
+                                        <li class="lang-en hidden">• Telecommunications</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-700 mb-2">
+                                        <span class="lang-it">Materie Generali:</span>
+                                        <span class="lang-en hidden">General Subjects:</span>
+                                    </h4>
+                                    <ul class="text-gray-600 text-sm space-y-1">
+                                        <li class="lang-it">• Italiano</li>
+                                        <li class="lang-en hidden">• Italian</li>
+                                        <li class="lang-it">• Inglese</li>
+                                        <li class="lang-en hidden">• English</li>
+                                        <li class="lang-it">• Matematica</li>
+                                        <li class="lang-en hidden">• Mathematics</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section bg-gray-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4 fade-in">
+                    <span class="lang-it">Competenze</span>
+                    <span class="lang-en hidden">Skills</span>
+                </h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto fade-in-delay-1"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="fade-in">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-8">
+                        <span class="lang-it">Competenze Tecniche</span>
+                        <span class="lang-en hidden">Technical Skills</span>
+                    </h3>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-700 font-medium">Windows Server & Active Directory</span>
+                                <span class="text-gray-500">90%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="skill-bar bg-blue-600 h-3 rounded-full" style="--skill-width: 90%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-700 font-medium">Google Workspace Management</span>
+                                <span class="text-gray-500">85%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="skill-bar bg-green-500 h-3 rounded-full" style="--skill-width: 85%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-700 font-medium">HTML, CSS & JavaScript</span>
+                                <span class="text-gray-500">75%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="skill-bar bg-purple-500 h-3 rounded-full" style="--skill-width: 75%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-700 font-medium">C# & Unity</span>
+                                <span class="text-gray-500">50%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="skill-bar bg-indigo-500 h-3 rounded-full" style="--skill-width: 50%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="fade-in-delay-1">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-8">
+                        <span class="lang-it">Competenze Linguistiche & Soft Skills</span>
+                        <span class="lang-en hidden">Language & Soft Skills</span>
+                    </h3>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-700 font-medium">
+                                    <span class="lang-it">Italiano (Madrelingua)</span>
+                                    <span class="lang-en hidden">Italian (Native)</span>
+                                </span>
+                                <span class="text-gray-500">100%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="skill-bar bg-green-600 h-3 rounded-full" style="--skill-width: 100%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-700 font-medium">
+                                    <span class="lang-it">Inglese</span>
+                                    <span class="lang-en hidden">English</span>
+                                </span>
+                                <span class="text-gray-500">75%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="skill-bar bg-blue-500 h-3 rounded-full" style="--skill-width: 75%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-700 font-medium">
+                                    <span class="lang-it">Leadership & Comunicazione</span>
+                                    <span class="lang-en hidden">Leadership & Communication</span>
+                                </span>
+                                <span class="text-gray-500">85%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="skill-bar bg-yellow-500 h-3 rounded-full" style="--skill-width: 85%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-700 font-medium">Problem Solving</span>
+                                <span class="text-gray-500">90%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="skill-bar bg-red-500 h-3 rounded-full" style="--skill-width: 90%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4 fade-in">
+                    <span class="lang-it">Progetti & Attività</span>
+                    <span class="lang-en hidden">Projects & Activities</span>
+                </h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto fade-in-delay-1"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="card-hover bg-gray-50 rounded-lg overflow-hidden shadow-lg fade-in">
+                    <div class="h-48 bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center">
+                        <svg class="w-16 h-16 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h3a1 1 0 011 1v3a1 1 0 01-1 1H4a1 1 0 01-1-1V4zm2 2V5h1v1H5zM3 13a1 1 0 011-1h3a1 1 0 011 1v3a1 1 0 01-1 1H4a1 1 0 01-1-1v-3zm2 2v-1h1v1H5zM13 3a1 1 0 00-1 1v3a1 1 0 001 1h3a1 1 0 001-1V4a1 1 0 00-1-1h-3zm1 2v1h1V5h-1z" clip-rule="evenodd"/>
+                            <path d="M11 4a1 1 0 10-2 0v1a1 1 0 002 0V4zM10 7a1 1 0 011 1v1h2a1 1 0 110 2h-3a1 1 0 01-1-1V8a1 1 0 011-1zM16 12a1 1 0 100-2 1 1 0 000 2zM12 13a1 1 0 011-1h2a1 1 0 110 2h-2a1 1 0 01-1-1zM16 16a1 1 0 100-2 1 1 0 000 2zM12 17a1 1 0 011-1h2a1 1 0 110 2h-2a1 1 0 01-1-1z"/>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-3">CryptoLock Game</h3>
+                        <p class="text-gray-600 mb-4">
+                            <span class="lang-it">Gioco sviluppato in Unity con C# per migliorare la consapevolezza sulla cybersecurity. I giocatori devono scegliere la password più sicura.</span>
+                            <span class="lang-en hidden">Game developed in Unity with C# to improve cybersecurity awareness. Players must choose the most secure password.</span>
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-blue-100 text-blue-600 text-sm rounded-full">Unity</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-600 text-sm rounded-full">C#</span>
+                            <span class="px-3 py-1 bg-purple-100 text-purple-600 text-sm rounded-full">Game Design</span>
+                        </div>
+                        <p class="text-sm text-gray-500 mb-3">
+                            <span class="lang-it">Dicembre 2024 - Marzo 2025</span>
+                            <span class="lang-en hidden">December 2024 - March 2025</span>
+                        </p>
+                        <button class="text-blue-600 font-medium hover:text-blue-700 transition-colors" onclick="window.open('https://drive.google.com/drive/folders/1iHYOLVtpWCrBaMfRTTEUIWod-8yeFbBG?usp=sharing', '_blank')">
+                            <span class="lang-it">Vedi Progetto →</span>
+                            <span class="lang-en hidden">View Project →</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="card-hover bg-gray-50 rounded-lg overflow-hidden shadow-lg fade-in-delay-1">
+                    <div class="h-48 bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center">
+                        <svg class="w-16 h-16 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-6-3a2 2 0 11-4 0 2 2 0 014 0zm-2 4a5 5 0 00-4.546 2.916A5.986 5.986 0 0010 16a5.986 5.986 0 004.546-2.084A5 5 0 0010 11z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-3">
+                            <span class="lang-it">Teatro Scolastico</span>
+                            <span class="lang-en hidden">School Theater</span>
+                        </h3>
+                        <p class="text-gray-600 mb-4">
+                            <span class="lang-it">Partecipazione attiva nel gruppo teatrale della scuola. Ha migliorato le mie capacità di comunicazione e mi ha aiutato a superare la paura di parlare in pubblico.</span>
+                            <span class="lang-en hidden">Active participation in the school theater group. It improved my communication skills and helped me overcome the fear of public speaking.</span>
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-pink-100 text-pink-600 text-sm rounded-full">
+                                <span class="lang-it">Teatro</span>
+                                <span class="lang-en hidden">Theater</span>
+                            </span>
+                            <span class="px-3 py-1 bg-yellow-100 text-yellow-600 text-sm rounded-full">Public Speaking</span>
+                            <span class="px-3 py-1 bg-indigo-100 text-indigo-600 text-sm rounded-full">Team Work</span>
+                        </div>
+                        <p class="text-sm text-gray-500">
+                            <span class="lang-it">Ottobre 2023 - In corso</span>
+                            <span class="lang-en hidden">October 2023 - Ongoing</span>
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="card-hover bg-gray-50 rounded-lg overflow-hidden shadow-lg fade-in-delay-2">
+                    <div class="h-48 bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center">
+                        <svg class="w-16 h-16 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-3">PEER Education</h3>
+                        <p class="text-gray-600 mb-4">
+                            <span class="lang-it">Aiuto i nuovi studenti ad ambientarsi nell'istituto, imparare di più sulla scuola e sviluppare le responsabilità necessarie.</span>
+                            <span class="lang-en hidden">I help new students settle into the institute, learn more about the school and develop the necessary responsibilities.</span>
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-blue-100 text-blue-600 text-sm rounded-full">Mentoring</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-600 text-sm rounded-full">Leadership</span>
+                            <span class="px-3 py-1 bg-orange-100 text-orange-600 text-sm rounded-full">
+                                <span class="lang-it">Supporto</span>
+                                <span class="lang-en hidden">Support</span>
+                            </span>
+                        </div>
+                        <p class="text-sm text-gray-500">
+                            <span class="lang-it">Settembre 2024 - In corso</span>
+                            <span class="lang-en hidden">September 2024 - Ongoing</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Volunteering Section -->
+            <div class="mt-16">
+                <h3 class="text-2xl font-semibold text-gray-800 mb-8 text-center fade-in">
+                    <span class="lang-it">Volontariato</span>
+                    <span class="lang-en hidden">Volunteering</span>
+                </h3>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="card-hover bg-blue-50 p-6 rounded-lg shadow-lg fade-in">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                                <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-semibold text-gray-800">
+                                    <span class="lang-it">Cameriere Feste Paesane</span>
+                                    <span class="lang-en hidden">Local Festivals Waiter</span>
+                                </h4>
+                                <p class="text-blue-600 text-sm">
+                                    <span class="lang-it">2022 - In corso, Rovolon, PD</span>
+                                    <span class="lang-en hidden">2022 - Ongoing, Rovolon, PD</span>
+                                </p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600">
+                            <span class="lang-it">Cameriere volontario alle feste del paese. Responsabile del servizio ai tavoli e accoglienza clienti.</span>
+                            <span class="lang-en hidden">Volunteer waiter at village festivals. Responsible for table service and customer reception.</span>
+                        </p>
+                    </div>
+                    
+                    <div class="card-hover bg-green-50 p-6 rounded-lg shadow-lg fade-in-delay-1">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mr-4">
+                                <svg class="w-6 h-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-semibold text-gray-800">
+                                    <span class="lang-it">Animatore</span>
+                                    <span class="lang-en hidden">Entertainer</span>
+                                </h4>
+                                <p class="text-green-600 text-sm">
+                                    <span class="lang-it">2023 - In corso</span>
+                                    <span class="lang-en hidden">2023 - Ongoing, Rovolon, PD</span>
+                                </p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600">
+                            <span class="lang-it">Animatore per attività estive del paese e centri estivi. Supervisione bambini e organizzazione attività e giochi.</span>
+                            <span class="lang-en hidden">Entertainer for local summer activities and summer camps. Child supervision and organization of activities and games.</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="section bg-gray-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4 fade-in">
+                    <span class="lang-it">Certificazioni & Interessi</span>
+                    <span class="lang-en hidden">Certifications & Interests</span>
+                </h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto fade-in-delay-1"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-1 gap-8 mb-12">
+                <div class="card-hover bg-white p-8 rounded-lg shadow-lg fade-in">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">
+                        <span class="lang-it">Certificazione Sicurezza</span>
+                        <span class="lang-en hidden">Safety Certification</span>
+                    </h3>
+                    <p class="text-green-600 font-medium mb-2">ITI Severi Padova</p>
+                    <p class="text-gray-500 text-sm mb-4">
+                        <span class="lang-it">Settembre 2024</span>
+                        <span class="lang-en hidden">September 2024</span>
+                    </p>
+                    <p class="text-gray-600 mb-4">
+                        <span class="lang-it">Ho ottenuto il certificato di sicurezza sul lavoro partecipando e completando un video corso di 4 ore online. Il corso mi
+ha dato una panoramica sui principali concetti della sicurezza sul lavoro, includendo la prevenzione di incidenti, la
+gestione delle emergenze, l'identificazione e analisi dei rischi e l'adozione di procedure per garantire la sicurezza del
+singolo individuo e delle altre persone.</span>
+                        <span class="lang-en hidden">The Security certification was earned by participating and completing a four-hour online video course.
+The course provided an overview of main safety concepts of security at work, including accident prevention,
+emergency management, risk identification and assessment, and also the adoption of operational procedures to
+ensure individual and collective safety.</span>
+                    </p>
+                    <button class="text-green-600 font-medium hover:text-green-700 transition-colors" onclick="window.open('https://drive.google.com/file/d/149jeP5zRah7IagOFkgwdR-vM9axknvii/view?usp=sharing', '_blank')">
+                        <span class="lang-it">Vedi Certificato →</span>
+                        <span class="lang-en hidden">View Certificate →</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Hobbies Section -->
+            <div>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-8 text-center fade-in">
+                    <span class="lang-it">Hobby e Interessi</span>
+                    <span class="lang-en hidden">Hobbies & Interests</span>
+                </h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="card-hover bg-white p-6 rounded-lg shadow-lg text-center fade-in">
+                        <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-6 h-6 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.214.33-.403.713-.57 1.116-.334.804-.614 1.768-.84 2.734a31.365 31.365 0 00-.613 3.58 2.64 2.64 0 01-.945-1.067c-.328-.68-.398-1.534-.398-2.654A1 1 0 005.05 6.05 6.981 6.981 0 003 11a7 7 0 1011.95-4.95c-.592-.591-.98-.985-1.348-1.467-.363-.476-.724-1.063-1.207-2.03zM12.12 15.12A3 3 0 017 13s.879.5 2.5.5c0-1 .5-4 1.25-4.5.5 1 .786 1.293 1.371 1.879A2.99 2.99 0 0113 13a2.99 2.99 0 01-.879 2.121z" clip-rule="evenodd"/>
+                            </svg>
+                        </div>
+                        <h4 class="text-lg font-semibold text-gray-800 mb-2">
+                            <span class="lang-it">Studio Reti</span>
+                            <span class="lang-en hidden">Network Study</span>
+                        </h4>
+                        <p class="text-gray-600 text-sm">
+                            <span class="lang-it">Apprendimento strutture di rete e costruzione di reti virtuali con Cisco Packet Tracer</span>
+                            <span class="lang-en hidden">Learning network structures and building virtual networks with Cisco Packet Tracer</span>
+                        </p>
+                    </div>
+                    
+                    <div class="card-hover bg-white p-6 rounded-lg shadow-lg text-center fade-in-delay-1">
+                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-6 h-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd"/>
+                            </svg>
+                        </div>
+                        <h4 class="text-lg font-semibold text-gray-800 mb-2">
+                            <span class="lang-it">Grafica & Design</span>
+                            <span class="lang-en hidden">Graphics & Design</span>
+                        </h4>
+                        <p class="text-gray-600 text-sm">
+                            <span class="lang-it">Creazione poster per eventi e iniziative locali con Canva e progettazione siti web</span>
+                            <span class="lang-en hidden">Creating posters for local events and initiatives with Canva and website design</span>
+                        </p>
+                    </div>
+                    
+                    <div class="card-hover bg-white p-6 rounded-lg shadow-lg text-center fade-in-delay-2">
+                        <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-6 h-6 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2 6a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-1.447-.894l-2 1z"/>
+                            </svg>
+                        </div>
+                        <h4 class="text-lg font-semibold text-gray-800 mb-2">Video/Photo Editing</h4>
+                        <p class="text-gray-600 text-sm">
+                            <span class="lang-it">Montaggio video con DaVinci Resolve e editing fotografico con Adobe Lightroom</span>
+                            <span class="lang-en hidden">Video editing with DaVinci Resolve and photo editing with Adobe Lightroom</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section gradient-bg text-white">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold mb-4 fade-in">
+                <span class="lang-it">Contattami</span>
+                <span class="lang-en hidden">Contact Me</span>
+            </h2>
+            <div class="w-24 h-1 bg-white mx-auto mb-12 fade-in-delay-1"></div>
+            
+            <p class="text-xl mb-12 fade-in-delay-2">
+                <span class="lang-it">Sono sempre interessato a nuove opportunità e progetti stimolanti. Parliamone!</span>
+                <span class="lang-en hidden">I'm always interested in new opportunities and challenging projects. Let's talk!</span>
+            </p>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <div class="fade-in">
+                    <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                            <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Email</h3>
+                    <p class="text-sm">nicholasgismondi8@gmail.com</p>
+                </div>
+                
+                <div class="fade-in-delay-1">
+                    <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">
+                        <span class="lang-it">Telefono</span>
+                        <span class="lang-en hidden">Phone</span>
+                    </h3>
+                    <p class="text-sm">+39 351 308 1504</p>
+                </div>
+                
+                <div class="fade-in-delay-2">
+                    <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">
+                        <span class="lang-it">Ubicazione</span>
+                        <span class="lang-en hidden">Location</span>
+                    </h3>
+                    <p class="text-sm">
+                        <span class="lang-it">Rovolon, Padova, Italia</span>
+                        <span class="lang-en hidden">Rovolon, Padova, Italy</span>
+                    </p>
+                </div>
+                
+                <div class="fade-in-delay-3">
+                    <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-6-3a2 2 0 11-4 0 2 2 0 014 0zm-2 4a5 5 0 00-4.546 2.916A5.986 5.986 0 0010 16a5.986 5.986 0 004.546-2.084A5 5 0 0010 11z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">
+                        <span class="lang-it">Età</span>
+                        <span class="lang-en hidden">Age</span>
+                    </h3>
+                    <p class="text-sm">
+                        <span class="lang-it">17 anni (15/04/2008)</span>
+                        <span class="lang-en hidden">17 years old (15/04/2008)</span>
+                    </p>
+                </div>
+            </div>
+            
+            <div class="flex justify-center space-x-6 fade-in-delay-3 mb-8">
+                <a href="https://www.linkedin.com/in/gismix" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center hover:bg-opacity-30 transition-all duration-300 transform hover:scale-110">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                    </svg>
+                </a>
+                <a href="https://www.instagram.com/_nichogismondi_?igsh=bmozeGc5ZjVjeHls&utm_source=qr" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center hover:bg-opacity-30 transition-all duration-300 transform hover:scale-110">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                </a>
+                <a href="https://wa.me/+393513081504" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center hover:bg-opacity-30 transition-all duration-300 transform hover:scale-110">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+                    </svg>
+                </a>
+            </div>
+            
+            <!-- Download Buttons Footer -->  
+            <div class="flex justify-center space-x-3 mb-8 fade-in-delay-3">
+                <a id="downloadCVFooter" download class="bg-white bg-opacity-20 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-opacity-30 transition-all cursor-pointer">
+                    <span class="lang-it hidden">📄 Scarica CV</span>
+                    <span class="lang-en">📄 Download CV</span>
+                </a>
+                <a id="downloadResumeFooter" href="https://drive.google.com/uc?export=download&id=1CjrPX34nFOqP8n9Da109UcGM-xMM9k6b" download class="bg-white bg-opacity-20 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-opacity-30 transition-all lang-en hidden cursor-pointer">
+                    📋 Download Resume
+                </a>
+            </div>
+            
+            <div class="fade-in-delay-3">
+                <p class="text-sm opacity-75">
+                    <span class="lang-it">Patente: A1 | Disponibile per stage e opportunità formative</span>
+                    <span class="lang-en hidden">Driving License: A1 | Available for internships and training opportunities</span>
+                </p>
+            </div>
+        </div>
+    </section>
+    <button id="scrollToTopBtn" class="bg-blue-600 hover:bg-blue-700 text-white p-3 rounded-full shadow-lg transition-all duration-300">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+    </svg>
+    </button>
+
+    <script>
+         // Get the button
+        const scrollToTopBtn = document.getElementById("scrollToTopBtn");
+
+        // Show the button when scrolling down
+        window.onscroll = function() {
+            if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+                scrollToTopBtn.style.display = "block";
+            } else {
+                scrollToTopBtn.style.display = "none";
+            }
+        };
+
+        // Scroll to top function
+        scrollToTopBtn.onclick = function() {
+            document.body.scrollTop = 0; // For Safari
+            document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE, and Opera
+        };
+        
+        // Language toggle functionality
+        let currentLang = 'en';
+        
+        function switchLanguage(lang) {
+            currentLang = lang;
+            
+            // Hide all language elements
+            document.querySelectorAll('.lang-it, .lang-en').forEach(el => {
+                el.classList.add('hidden');
+            });
+            
+            // Show current language elements
+            document.querySelectorAll(`.lang-${currentLang}`).forEach(el => {
+                el.classList.remove('hidden');
+            });
+            
+            // Update language selector
+            const currentFlag = document.getElementById('currentFlag');
+            const currentLangText = document.getElementById('currentLang');
+            
+            if (currentLang === 'it') {
+                currentFlag.textContent = '🇮🇹';
+                currentLangText.textContent = 'IT';
+            } else {
+                currentFlag.textContent = '🇬🇧';
+                currentLangText.textContent = 'EN';
+            }
+            
+            // Update active state in dropdown
+            document.querySelectorAll('.lang-option').forEach(option => {
+                option.classList.remove('active');
+                if (option.dataset.lang === currentLang) {
+                    option.classList.add('active');
+                }
+            });
+        }
+
+        // Download functionality (top-level functions, not nested)
+        function downloadCV() {
+            const cvLinks = {
+                it: 'https://drive.google.com/uc?export=download&id=1MfFvvMU3y-8jeMN3J0V_R7Q5FT6kcn5s',
+                en: 'https://drive.google.com/uc?export=download&id=1DRa8eU2N0kHlgSEoV_VgnPVy4et2Zx19'
+            };
+            const filenames = {
+                it: 'Nicholas_Gismondi_CV_ITA.pdf',
+                en: 'Nicholas_Gismondi_CV_ENG.pdf'
+            };
+            const url = cvLinks[currentLang] || cvLinks.en;
+            const filename = filenames[currentLang] || filenames.en;
+
+            // Programmatically trigger download
+            const a = document.createElement('a');
+            a.href = url;
+            a.setAttribute('download', filename);
+            a.style.display = 'none';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+
+            // Create a simple notification
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-20 right-4 bg-blue-600 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+            notification.textContent = currentLang === 'it' ? 
+                'Download CV avviato!' : 
+                'CV Download started!';
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+        
+        function downloadResume() {
+            const resumeUrl = 'https://drive.google.com/uc?export=download&id=1CjrPX34nFOqP8n9Da109UcGM-xMM9k6b';
+            const resumeFilename = 'Nicholas_Gismondi_Resume.pdf';
+
+            // Programmatically trigger download
+            const a = document.createElement('a');
+            a.href = resumeUrl;
+            a.setAttribute('download', resumeFilename);
+            a.style.display = 'none';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+
+            // Create a simple notification
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-20 right-4 bg-blue-600 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+            notification.textContent = currentLang === 'it' ? 
+                'Download Resume avviato!' : 
+                'Resume Download started!';
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+        
+        // Language selector toggle functionality
+        const langSelector = document.querySelector('.lang-selector');
+        const langCurrent = document.querySelector('.lang-current');
+        
+        // Toggle dropdown on click - simplified approach
+        if (langCurrent) {
+            langCurrent.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                // Toggle open class
+                if (langSelector && langSelector.classList.contains('open')) {
+                    langSelector.classList.remove('open');
+                } else if (langSelector) {
+                    langSelector.classList.add('open');
+                }
+            });
+        }
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (langSelector && !langSelector.contains(e.target)) {
+                langSelector.classList.remove('open');
+            }
+        });
+        
+        // Event listeners for language options
+        document.querySelectorAll('.lang-option').forEach(option => {
+            option.addEventListener('click', (e) => {
+                e.stopPropagation();
+                switchLanguage(option.dataset.lang);
+                if (langSelector) langSelector.classList.remove('open');
+            });
+        });
+        
+        // Attach download event listeners if elements exist
+        const downloadCVBtn = document.getElementById('downloadCV');
+        const downloadCVHero = document.getElementById('downloadCVHero');
+        const downloadResumeHero = document.getElementById('downloadResumeHero');
+        const downloadResumeFooter = document.getElementById('downloadResumeFooter');
+
+        
+        if (downloadCVHero) downloadCVHero.addEventListener('click', downloadCV);
+        if (downloadResumeHero) downloadResumeHero.addEventListener('click', downloadResume);
+        if (downloadCVFooter) downloadCVFooter.addEventListener('click', downloadCV);
+        if (downloadResumeFooter) downloadResumeFooter.addEventListener('click', downloadResume);
+        
+        // Initialize with default language
+        switchLanguage('en');
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    
+                    // Animate skill bars
+                    if (entry.target.classList.contains('skill-bar')) {
+                        entry.target.classList.add('skill-animate');
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in, .fade-in-delay-1, .fade-in-delay-2, .fade-in-delay-3').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Observe skill bars
+        document.querySelectorAll('.skill-bar').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Navigation highlighting
+        const sections = document.querySelectorAll('section');
+        const navItems = document.querySelectorAll('.nav-item');
+
+        const navObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    navItems.forEach(item => {
+                        item.classList.remove('active');
+                        if (item.getAttribute('href') === `#${id}`) {
+                            item.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, {
+            threshold: 0.3
+        });
+
+        sections.forEach(section => {
+            navObserver.observe(section);
+        });
+
+        // Smooth scrolling for navigation
+        navItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = item.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                if (targetSection) {
+                    targetSection.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Hero button scroll to about
+        const heroButton = document.querySelector('#hero button');
+        if (heroButton) {
+            heroButton.addEventListener('click', () => {
+                const about = document.querySelector('#about');
+                if (about) {
+                    about.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'992830396736dcc9',t:'MTc2MTEyNzY1My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
